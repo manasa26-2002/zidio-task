@@ -1,0 +1,184 @@
+/* --- Base Variables & Styling --- */
+:root {
+    --primary-color: #1a73e8; /* Accent Blue */
+    --secondary-color: #6c757d; /* Gray */
+    --background-color: #f4f7f9; /* Light page background */
+    --sidebar-bg: #ffffff;
+    --paper-bg: #ffffff;
+    --text-color: #343a40;
+    --border-color: #e9ecef;
+    --shadow-subtle: 0 6px 20px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.2s;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* --- Main Layout: Flexbox --- */
+.resume-builder-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- 1. Sidebar (Customization Controls) --- */
+.sidebar {
+    width: 320px; /* Fixed width */
+    padding: 30px 20px;
+    background-color: var(--sidebar-bg);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+}
+
+.sidebar h2 {
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+.customization-group {
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.customization-group h3 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+/* Form Controls */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+select, input[type="color"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input[type="color"] {
+    height: 40px;
+    padding: 4px;
+}
+
+.checkbox-control {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.checkbox-control label {
+    margin-top: 0;
+    margin-left: 8px;
+    font-weight: normal;
+}
+
+/* Action Buttons */
+.action-buttons {
+    margin-top: 30px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    margin-top: 10px;
+    transition: background-color var(--transition-speed), transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+
+/* --- 2. Resume Preview Area (Main Content) --- */
+.resume-preview-area {
+    flex-grow: 1; /* Takes up remaining space */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center the document */
+    overflow-y: auto; /* Scrollable main area */
+}
+
+.preview-header {
+    width: 794px; /* Match document width */
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+}
+
+.zoom-controls button {
+    background: var(--paper-bg);
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+.zoom-controls button:hover {
+    background-color: var(--border-color);
+}
+
+/* Document Mockup (The "Paper") */
+.resume-document-mockup {
+    width: 794px; /* A4 width */
+    min-height: 1123px; /* A4 height */
+    background-color: var(--paper-bg);
+    box-shadow: var(--shadow-subtle); 
+    padding: 50px 70px;
+    margin-bottom: 50px;
+    border-radius: 2px;
+    /* This content structure uses the resume CSS from previous answers */
+}
+
+/* --- Resume Content Styling (Example Snippets) --- */
+.resume-header { text-align: center; margin-bottom: 25px; }
+.resume-header .name { font-size: 2.5em; color: var(--primary-color); margin: 0; }
+.resume-section { margin-top: 25px; padding-top: 5px; }
+.resume-section h2 { 
+    font-size: 1.4em; 
+    text-transform: uppercase; 
+    border-bottom: 2px solid var(--primary-color); 
+    padding-bottom: 5px; 
+    margin-bottom: 15px;
+}

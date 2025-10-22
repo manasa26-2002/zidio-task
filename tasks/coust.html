@@ -1,0 +1,197 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Customization</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+
+    .customization-panel {
+      width: 25%;
+      background-color: #1e1e2f;
+      color: white;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .customization-panel h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      border-bottom: 1px solid #444;
+      padding-bottom: 10px;
+    }
+
+    .customization-panel label {
+      display: block;
+      margin: 15px 0 5px;
+    }
+
+    .customization-panel input,
+    .customization-panel select {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .resume-preview {
+      flex: 1;
+      background-color: white;
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .resume {
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .resume h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .resume h2 {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    .resume p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="customization-panel">
+    <h2>Customize Resume</h2>
+    <label for="template">Template</label>
+    <select id="template">
+      <option>Classic</option>
+      <option>Modern</option>
+      <option>Elegant</option>
+    </select>
+
+    <label for="font">Font</label>
+    <select id="font">
+      <option>Segoe UI</option>
+      <option>Arial</option>
+      <option>Georgia</option>
+    </select>
+
+    <label for="color">Primary Color</label>
+    <input type="color" id="color" value="#333333" />
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="John Doe" />
+
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="john@example.com" />
+
+            <label for="phonenumber">PhoneNumber</label>
+    <input type="number" id="number"  />
+
+        <label for="link">linkedIn</label>
+    <input type="link" id="link"  />
+
+     <label for="link">Github</label>
+    <input type="link" id="link"  />
+    
+ <label for="link">Portfolio</label>
+    <input type="link" id="link"  />
+
+    <label for="summary">Summary</label>
+    <input type="text" id="summary" placeholder="Brief summary..." />
+
+    <label for="skills">Skills</label>
+<input type="text" id="skills" placeholder="e.g., HTML, CSS, JS" />
+
+<label for="projects">Projects</label>
+<input type="text" id="projects" placeholder="e.g., Portfolio Website" />
+
+<label for="languages">Languages</label>
+<input type="text" id="languages" placeholder="e.g., English, Hindi" />
+  </div>
+
+  <div class="resume-preview">
+    <div class="resume">
+      <h1>John Doe</h1>
+      <p>Email: john@example.com</p>
+      <p>PhoneNumber: 6656023178</p>
+      <p>LinkedIn: https://www.linkedin.com/in/john-software-engineer/</p>
+      <p>Github: https://github.com/jonh33</p>
+
+      <h2>Professional Summary</h2>
+      <p>Results-driven Senior Software Engineer with 7+ years of experience leading full-stack development
+         and architecture design for large-scale enterprise applications. Proven ability to optimize system performance,
+          mentor junior developers, and deliver robust solutions that meet business goals, specializing in Python, AWS, and microservices</p>
+
+      <h2>Experience</h2>
+      <p><strong>Software Engineer</strong> at XYZ Corp</p>
+      <p>Jan 2018 – 2021</p>
+      <p>Worked on full-stack development and UI enhancements.</p>
+
+         <p><strong>Software Engineer</strong> at XYZ Corp</p>
+      <p> 2021-present</p>
+      <p>Worked on full-stack development and UI enhancements.</p>
+
+      <h2>Education</h2>
+      <p><strong>B.Tech in Computer Science</strong></p>
+      <p>ABC University, 2014 – 2018</p>
+
+      <h2>Skills</h2>
+<p>HTML, CSS, JS</p>
+
+<h2>Projects</h2>
+<p><strong>Portfolio Website</strong> – Designed and developed a responsive personal portfolio.</p>
+
+<h2>Languages</h2>
+<p>English, Hindi</p>
+      
+    </div>
+  </div>
+
+  <script>
+  document.getElementById('name').addEventListener('input', e => {
+    document.querySelector('.resume h1').textContent = e.target.value || 'John Doe';
+  });
+
+  document.getElementById('email').addEventListener('input', e => {
+    document.querySelector('.resume p').textContent = `Email: ${e.target.value || 'john@example.com'}`;
+  });
+
+  document.getElementById('summary').addEventListener('input', e => {
+    document.querySelectorAll('.resume p')[1].textContent = e.target.value || 'Brief summary...';
+  });
+
+  document.getElementById('skills').addEventListener('input', e => {
+    document.querySelector('.resume').querySelectorAll('p')[6].textContent = e.target.value || 'HTML, CSS, JS';
+  });
+
+  document.getElementById('projects').addEventListener('input', e => {
+    document.querySelector('.resume').querySelectorAll('p')[7].textContent = e.target.value || 'Portfolio Website';
+  });
+
+  document.getElementById('languages').addEventListener('input', e => {
+    document.querySelector('.resume').querySelectorAll('p')[8].textContent = e.target.value || 'English, Hindi';
+  });
+</script>
+</body>
+</html> 
